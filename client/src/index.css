@@ -1,0 +1,46 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    @apply m-0 min-h-screen bg-slate-50 font-sans text-slate-900 antialiased;
+  }
+
+  button:not(:disabled),
+  select:not(:disabled) {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-blue-600;
+  }
+}
+
+@layer components {
+  .control {
+    @apply min-h-10 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm text-slate-900 shadow-xs;
+    @apply placeholder:text-slate-500 hover:border-slate-300 disabled:opacity-60;
+    @apply aria-invalid:border-red-500;
+  }
+
+  .button {
+    @apply inline-flex min-h-10 items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-semibold;
+    @apply disabled:opacity-60;
+  }
+
+  .button-primary {
+    @apply bg-blue-700 text-white shadow-xs enabled:hover:bg-blue-800;
+  }
+
+  .button-secondary {
+    @apply border border-slate-200 bg-white text-slate-700 shadow-xs enabled:hover:bg-slate-50;
+  }
+
+  .icon-button {
+    @apply inline-flex size-9 shrink-0 items-center justify-center rounded-lg text-slate-600;
+    @apply enabled:hover:bg-slate-100 enabled:hover:text-slate-900 disabled:opacity-50;
+  }
+}
+
+dialog::backdrop {
+  background: rgb(15 23 42 / 45%);
+}
